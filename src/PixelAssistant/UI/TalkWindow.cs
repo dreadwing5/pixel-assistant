@@ -3,9 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using PixelCat.Voice;
+using PixelAssistant.Voice;
 
-namespace PixelCat.UI;
+namespace PixelAssistant.UI;
 
 /// <summary>Shows what is being said and done. Click it to start or stop talking; drag it to move it.</summary>
 internal sealed class TalkWindow : Window
@@ -23,7 +23,7 @@ internal sealed class TalkWindow : Window
 
     public TalkWindow()
     {
-        Title = "Pixel Cat";
+        Title = "Pixel Assistant";
         (Width, SizeToContent) = (420, SizeToContent.Height);
         (WindowDecorations, CanResize, Topmost, Background) = (WindowDecorations.None, false, true, Brushes.Transparent);
         TransparencyLevelHint = [WindowTransparencyLevel.Transparent];

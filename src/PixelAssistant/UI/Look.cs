@@ -1,12 +1,12 @@
 using Avalonia;
 using Avalonia.Media;
 
-namespace PixelCat.UI;
+namespace PixelAssistant.UI;
 
 /// <summary>Space Kickers' font, colours and panel shape, from its Theme.uss.</summary>
 internal static class Look
 {
-    public static readonly FontFamily Font = new("avares://PixelCat/Assets/Rajdhani-Medium.ttf#Rajdhani");
+    public static readonly FontFamily Font = new("avares://PixelAssistant/Assets/Rajdhani-Medium.ttf#Rajdhani");
     public static readonly IBrush Background = Brush.Parse("#0b1020");
     public static readonly IBrush Text = Brush.Parse("#f7faff");
     public static readonly IBrush Muted = Brush.Parse("#a8b8d6");

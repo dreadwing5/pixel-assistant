@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace PixelCat.Workers;
+namespace PixelAssistant.Workers;
 
 /// <summary>Claude Code on this computer, with its own login. One conversation lasts as long as the app.</summary>
 public sealed class ClaudeWorker(string folder) : IWorker

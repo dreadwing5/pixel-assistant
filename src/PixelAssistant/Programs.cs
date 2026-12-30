@@ -1,4 +1,4 @@
-namespace PixelCat;
+namespace PixelAssistant;
 
 /// <summary>Finds the command-line programs the cat uses.</summary>
 public static class Programs

@@ -1,4 +1,4 @@
-namespace PixelCat.Workers;
+namespace PixelAssistant.Workers;
 
 /// <summary>An assistant that does the jobs the voice passes on.</summary>
 public interface IWorker : IDisposable

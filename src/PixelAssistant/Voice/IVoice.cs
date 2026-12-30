@@ -1,4 +1,4 @@
-namespace PixelCat.Voice;
+namespace PixelAssistant.Voice;
 
 /// <param name="ByUser">False when the cat said it.</param>
 /// <param name="IsFinal">False while more words may follow.</param>

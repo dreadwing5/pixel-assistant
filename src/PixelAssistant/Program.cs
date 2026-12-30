@@ -1,9 +1,9 @@
 using Avalonia;
-using PixelCat.UI;
-using PixelCat.Voice;
-using PixelCat.Workers;
+using PixelAssistant.UI;
+using PixelAssistant.Voice;
+using PixelAssistant.Workers;
 
-namespace PixelCat;
+namespace PixelAssistant;
 
 public static class Program
 {
@@ -11,10 +11,10 @@ public static class Program
     public static int Main(string[] args)
     {
         var data = Option(args, "--data") ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PixelCat");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PixelAssistant");
         var folder = Option(args, "--folder") ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var testSpeech = Option(args, "--test-speech");
-        using var single = new Mutex(true, "dreadwing5.PixelCat", out var first);
+        using var single = new Mutex(true, "dreadwing5.PixelAssistant", out var first);
         if (!first && testSpeech is null) return 1;
 
         // NOTE: The hidden browser needs the window's thread, so the conversation is made after Avalonia starts.

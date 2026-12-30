@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Avalonia.Threading;
 
-namespace PixelCat.Voice;
+namespace PixelAssistant.Voice;
 
 /// <summary>Codex's live voice, on the ChatGPT login that Codex already has.</summary>
 public sealed class CodexVoice : IVoice
@@ -54,7 +54,7 @@ public sealed class CodexVoice : IVoice
         started.Start();
         await CallAsync("initialize", new
         {
-            clientInfo = new { name = "pixel-cat", version = "0.1.0" },
+            clientInfo = new { name = "pixel-assistant", version = "0.1.0" },
             capabilities = new { experimentalApi = true },
         });
         startThreadId = lastId + 1;
