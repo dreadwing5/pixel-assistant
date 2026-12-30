@@ -1,0 +1,16 @@
+{
+  "name": "pixel-assistant",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "./build.sh",
+    "test": "./build.sh && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@girs/gjs": "4.0.0-rc.17",
+    "@girs/gnome-shell": "46.0.2",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,15 @@
+.pixel-assistant-bubble { border: 2px solid; border-radius: 4px; padding: 12px 14px; spacing: 6px; }
+.pixel-assistant-heard { font-size: 11pt; }
+.pixel-assistant-said { font-size: 12pt; }
+.pixel-assistant-questions, .pixel-assistant-question { spacing: 8px; }
+.pixel-assistant-session { font-size: 9pt; }
+.pixel-assistant-title { font-size: 12pt; font-weight: bold; }
+.pixel-assistant-scroll { border-radius: 4px; padding: 8px; }
+.pixel-assistant-detail { font-family: monospace; font-size: 10pt; }
+.pixel-assistant-buttons { spacing: 8px; }
+.pixel-assistant-button { border-radius: 6px; padding: 7px 16px; font-weight: bold; }
+.pixel-assistant-button:hover, .pixel-assistant-button:focus { box-shadow: inset 0 0 0 100px rgba(127,127,127,0.18); }
+.pixel-assistant-entry { width: 260px; }
+.pixel-assistant-end { padding: 4px; border-radius: 6px; }
+.pixel-assistant-end:hover, .pixel-assistant-end:focus { background-color: rgba(127,127,127,0.3); }
+.pixel-assistant-on { color: #eda766; }
