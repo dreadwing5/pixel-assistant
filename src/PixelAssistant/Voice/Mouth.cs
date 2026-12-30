@@ -16,7 +16,8 @@ internal sealed partial class Mouth : IDisposable
     private readonly OfflineTtsGenerationConfig manner;
     private readonly Pronouncer pronouncer;
 
-    public Mouth(ModelStore models, string voice)
+    /// <param name="pronunciation">The user's own file, which need not exist.</param>
+    public Mouth(ModelStore models, string voice, string pronunciation)
     {
         var (speaker, dictionary) = Speakers.Get(voice);
         var words = Path.Combine(models.Speaker, dictionary);
@@ -28,7 +29,7 @@ internal sealed partial class Mouth : IDisposable
         config.Model.NumThreads = Threads;
         kokoro = new OfflineTts(config);
         manner = new OfflineTtsGenerationConfig { Speed = Speed, Sid = speaker };
-        pronouncer = new Pronouncer(File.ReadLines(words), dictionary.Contains("gb"));
+        pronouncer = new Pronouncer(File.ReadLines(words), dictionary.Contains("gb"), File.Exists(pronunciation) ? File.ReadLines(pronunciation) : null);
     }
 
     /// <summary>Returns when the last word has been played.</summary>

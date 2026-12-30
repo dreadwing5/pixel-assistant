@@ -39,6 +39,16 @@ The words themselves go to whoever does the work: Anthropic for Claude Code, Ope
 
 It does not listen while the cat talks, because it would hear itself. Click the cat to interrupt.
 
+## Names it says wrongly
+
+Write them in `~/.local/share/pixel-assistant/pronunciation.txt`, one on each line, with English words that sound like it:
+
+```
+Siobhan = shiv on
+```
+
+It counts from the next time you turn on listening.
+
 ## The key
 
 ```
@@ -47,4 +57,4 @@ gsettings --schemadir ~/.local/share/gnome-shell/extensions/pixel-assistant@drea
 
 ## Remove it
 
-`./install.sh --remove`. The voices stay in `~/.local/share/pixel-assistant` until you delete them.
+`./install.sh --remove`. The voices and your pronunciations stay in `~/.local/share/pixel-assistant` until you delete them.
