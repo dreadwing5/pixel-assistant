@@ -1,0 +1,8 @@
+{
+  "uuid": "pixel-assistant@dreadwing5",
+  "name": "Pixel Assistant",
+  "description": "A cat on your desktop that you talk to. It answers aloud, and gives real work to Claude Code, Codex or a local model.",
+  "url": "https://github.com/dreadwing5/pixel-assistant",
+  "shell-version": ["46"],
+  "settings-schema": "org.gnome.shell.extensions.pixel-assistant"
+}

@@ -1,0 +1,7 @@
+# The GNOME 46 types ask for older versions of these than the rest, and two versions do not fit together.
+overrides:
+  '@girs/gio-2.0': 2.88.0-4.0.0-rc.17
+  '@girs/gjs': 4.0.0-rc.17
+  '@girs/glib-2.0': 2.88.0-4.0.0-rc.17
+  '@girs/gobject-2.0': 2.88.0-4.0.0-rc.17
+nodeLinker: hoisted

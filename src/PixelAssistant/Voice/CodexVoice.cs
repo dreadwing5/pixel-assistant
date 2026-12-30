@@ -1,5 +1,4 @@
 using System.Text.Json;
-using Avalonia.Threading;
 
 namespace PixelAssistant.Voice;
 
@@ -16,50 +15,51 @@ public sealed class CodexVoice : IVoice
         "or anything you are not sure of. Say in a few words that you are on it, and never guess the result. " +
         "When a result arrives, tell the user what it says.";
 
-    private readonly VoicePage page;
     private readonly string folder;
+    private BrowserPage? page;
     private JsonProcess? codex;
     private int lastId;
     private int startThreadId;
     private string? thread;
     private string? offer;
+    private string saying = "";
 
     public event Action? Ready;
     public event Action<Speech>? Heard;
     public event Action<bool>? Talking;
     public event Action<string>? JobRequested;
+    public event Action<string>? Preparing { add { } remove { } }
     public event Action<string?>? Ended;
 
-    /// <param name="testSpeech">A recording to use in place of the microphone.</param>
-    public CodexVoice(string dataFolder, string? testSpeech)
-    {
-        folder = Directory.CreateDirectory(Path.Combine(dataFolder, "voice")).FullName;
-        page = new VoicePage(dataFolder, testSpeech);
-        page.Received += FromPage;
-    }
+    public CodexVoice(string dataFolder) => folder = Directory.CreateDirectory(Path.Combine(dataFolder, "voice")).FullName;
 
     public async Task StartAsync()
     {
-        await page.OpenAsync();
-        thread = offer = null;
-        var started = codex = new JsonProcess(Programs.Codex(), folder, "app-server");
-        started.Received += message => Dispatcher.UIThread.Post(() =>
+        (thread, offer, saying) = (null, null, "");
+        var opened = page = new BrowserPage(Path.Combine(folder, "page"));
+        opened.Received += (type, value) =>
+        {
+            if (page == opened) FromPage(type, value);
+        };
+        await opened.OpenAsync();
+        if (page != opened) return;
+        // NOTE: Its own empty folder, because the voice has no business with the user's files. The worker does the jobs.
+        var empty = Directory.CreateDirectory(Path.Combine(folder, "empty")).FullName;
+        var started = codex = new JsonProcess(Command.Create("", empty, "codex", "app-server"));
+        started.Received += message =>
         {
             if (codex == started) FromCodex(message);
-        });
-        started.Exited += () => Dispatcher.UIThread.Post(() =>
-        {
-            if (codex == started) End("Codex stopped");
-        });
+        };
+        started.Exited += complaint => End(complaint.Length == 0 ? "Codex stopped" : $"Codex stopped. {complaint}");
         started.Start();
         await CallAsync("initialize", new
         {
-            clientInfo = new { name = "pixel-assistant", version = "0.1.0" },
+            clientInfo = new { name = "pixel-assistant", version = "0.2.0" },
             capabilities = new { experimentalApi = true },
         });
         startThreadId = lastId + 1;
-        await CallAsync("thread/start", new { cwd = folder, ephemeral = true, sandbox = "read-only", approvalPolicy = "never" });
-        page.Send("start");
+        await CallAsync("thread/start", new { cwd = empty, ephemeral = true, sandbox = "read-only", approvalPolicy = "never" });
+        opened.Send("start");
     }
 
     public Task StopAsync()
@@ -71,9 +71,10 @@ public sealed class CodexVoice : IVoice
     public Task SayAsync(string text) =>
         thread is null ? Task.CompletedTask : CallAsync("thread/realtime/appendSpeech", new { threadId = thread, text });
 
+    public void Hush() => page?.Send("quiet");
+
     private void FromPage(string type, JsonElement value)
     {
-        if (codex is null) return;
         switch (type)
         {
             case "offer":
@@ -113,12 +114,14 @@ public sealed class CodexVoice : IVoice
         switch (method.GetString())
         {
             case "thread/realtime/sdp":
-                page.Send("answer", details.GetProperty("sdp").GetString());
+                page?.Send("answer", details.GetProperty("sdp").GetString());
                 break;
             case "thread/realtime/transcript/delta":
-                Heard?.Invoke(new Speech(details.GetProperty("delta").GetString()!, ByUser(details), false));
+                saying += details.GetProperty("delta").GetString();
+                Heard?.Invoke(new Speech(saying.Trim(), ByUser(details), false));
                 break;
             case "thread/realtime/transcript/done":
+                saying = "";
                 Heard?.Invoke(new Speech(details.GetProperty("text").GetString()!.Trim(), ByUser(details), true));
                 break;
             case "thread/realtime/itemAdded" when Job(details.GetProperty("item")) is { } job:
@@ -161,18 +164,13 @@ public sealed class CodexVoice : IVoice
 
     private void End(string? problem)
     {
-        if (codex is null) return;
+        if (page is not { } open) return;
         var old = codex;
-        codex = null;
-        thread = null;
-        old.Dispose();
-        page.Send("stop");
+        (page, codex, thread) = (null, null, null);
+        old?.Dispose();
+        open.Dispose();
         Ended?.Invoke(problem);
     }
 
-    public void Dispose()
-    {
-        End(null);
-        page.Close();
-    }
+    public void Dispose() => End(null);
 }

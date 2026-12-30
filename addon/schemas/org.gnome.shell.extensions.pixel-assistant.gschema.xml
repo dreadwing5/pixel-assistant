@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.pixel-assistant" path="/org/gnome/shell/extensions/pixel-assistant/">
+    <key name="show-cat" type="b"><default>true</default><summary>The cat is on the screen</summary></key>
+    <key name="theme" type="s"><default>'dusk'</default><summary>dusk or lofi</summary></key>
+    <key name="voice" type="s"><default>'siwis'</default><summary>siwis, heart, emma, michael or codex</summary></key>
+    <key name="worker" type="s"><default>'claude'</default><summary>claude, codex or local</summary></key>
+    <key name="claude-model" type="s"><default>''</default><summary>Empty for Claude Code's own choice</summary></key>
+    <key name="codex-model" type="s"><default>''</default><summary>Empty for Codex's own choice</summary></key>
+    <key name="local-model" type="s"><default>''</default><summary>Empty for the first one it offers</summary></key>
+    <key name="local-url" type="s"><default>''</default><summary>Where the local model answers. Empty for Ollama on this computer</summary></key>
+    <key name="host" type="s"><default>''</default><summary>The computer to work on, by its name in the SSH settings. Empty for this one</summary></key>
+    <key name="folder" type="s"><default>''</default><summary>The folder to work in. Empty for the home folder</summary></key>
+    <key name="cat-place" type="(dd)"><default>(1.0, 1.0)</default><summary>Where the cat sits, as a share of the free space to its left and above it</summary></key>
+    <key name="call" type="as"><default><![CDATA[['<Super>c']]]></default><summary>The key that turns listening on and off</summary></key>
+  </schema>
+</schemalist>
