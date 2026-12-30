@@ -1,8 +1,8 @@
 bin/
 obj/
-publish/
-.vs/
+node_modules/
+addon/dist/
+*.shell-extension.zip
 *.user
 *.wav
 .claude/settings.local.json
-Thumbs.db

@@ -1,8 +1,8 @@
 <!doctype html>
 <script>
 const loud = 0.01, levelMilliseconds = 100, quietMilliseconds = 700;
-let peer, mic, sound, timer;
-const send = (type, value) => chrome.webview.postMessage({ type, value });
+let peer, mic, sound, timer, player;
+const send = (type, value) => tell(JSON.stringify({ type, value }));
 
 async function start() {
   try {
@@ -25,7 +25,7 @@ async function start() {
 }
 
 function play(stream) {
-  const player = new Audio();
+  player = new Audio();
   player.srcObject = stream;
   player.play();
   sound = new AudioContext();
@@ -37,6 +37,7 @@ function play(stream) {
     if (Math.sqrt(wave.reduce((sum, x) => sum + x * x, 0) / wave.length) > loud) lastLoud = performance.now();
     const now = lastLoud > 0 && performance.now() - lastLoud < quietMilliseconds;
     if (now !== talking) send('talking', talking = now);
+    if (!now) player.muted = false;
   }, levelMilliseconds);
 }
 
@@ -50,9 +51,17 @@ function stop() {
   sound = undefined;
 }
 
-chrome.webview.addEventListener('message', e => {
-  if (e.data.type === 'start') start();
-  if (e.data.type === 'answer') peer?.setRemoteDescription({ type: 'answer', sdp: e.data.value }).catch(x => send('error', String(x)));
-  if (e.data.type === 'stop') stop();
-});
+/** Quiet until the sentence is over. */
+function hush() {
+  if (player) player.muted = true;
+}
+
+function receive({ type, value }) {
+  if (type === 'start') start();
+  if (type === 'answer') peer?.setRemoteDescription({ type: 'answer', sdp: value }).catch(x => send('error', String(x)));
+  if (type === 'quiet') hush();
+  if (type === 'stop') stop();
+}
+
+send('loaded');
 </script>
