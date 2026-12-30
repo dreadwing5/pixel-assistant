@@ -35,12 +35,16 @@ public sealed partial class Pronouncer
     private readonly string shortI;
 
     /// <param name="lines">The dictionary: a word and its sounds on each line, with spaces between.</param>
-    public Pronouncer(IEnumerable<string> lines, bool isBritish)
+    /// <param name="own">What the user wrote about names and other words, such as "Siobhan = shiv on".</param>
+    public Pronouncer(IEnumerable<string> lines, bool isBritish, IEnumerable<string>? own = null)
     {
         shortI = isBritish ? "ɪ" : "ᵻ";
         foreach (var line in lines)
             if (line.IndexOf(' ') is > 0 and var end) words.TryAdd(line[..end], line[end..].Replace(" ", ""));
         foreach (var (word, sound) in Extra) words[word] = sound;
+        foreach (var line in own ?? [])
+            if (line.Split('=', StringSplitOptions.TrimEntries) is [{ Length: > 0 } word, { Length: > 0 } like])
+                words[word] = string.Concat(like.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(Word));
     }
 
     public string Say(string sentence)

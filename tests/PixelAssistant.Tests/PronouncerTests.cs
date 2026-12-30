@@ -29,6 +29,13 @@ public sealed class PronouncerTests
     public void WordsThatAreNotInTheDictionaryAreStillSaid(string text, string sounds) => Assert.Equal(sounds, new Pronouncer(Words, false).Say(text));
 
     [Theory]
+    [InlineData("Machin", "mˈAʧɪn")]
+    [InlineData("machin's", "mˈAʧɪnz")]
+    [InlineData("hub", "hˈʌb")]
+    public void TheUsersOwnWordsComeFirst(string text, string sounds) =>
+        Assert.Equal(sounds, new Pronouncer([.. Words, "may m ˈ A", "chin ʧ ɪ n"], false, ["Machin = may chin", "", "hub =", "no sign"]).Say(text));
+
+    [Theory]
     [InlineData("40 KB", "forty kilobytes")]
     [InlineData("1,204 files", "one thousand two hundred and four files")]
     [InlineData("3.5%", "three point five percent")]

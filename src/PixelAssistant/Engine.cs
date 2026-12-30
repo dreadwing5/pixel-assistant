@@ -17,7 +17,8 @@ public sealed class Engine : IDisposable
     {
         this.write = write;
         var models = new ModelStore(Path.Combine(data, "models"));
-        conversation = new Conversation(settings => new LocalVoice(models, settings.Voice), MakeWorker);
+        var pronunciation = Path.Combine(data, "pronunciation.txt");
+        conversation = new Conversation(settings => new LocalVoice(models, settings.Voice, pronunciation), MakeWorker);
         conversation.Changed += ShowState;
         conversation.Heard += speech => Tell("said", speech);
         conversation.Preparing += text => Tell("preparing", new { text });

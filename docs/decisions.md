@@ -2,6 +2,16 @@
 
 What was chosen, why, what it costs, and when to look at it again. Newest first.
 
+## 2026-12-30: The user's own pronunciations are in a text file
+
+**Decision.** `pronunciation.txt` in the data folder says how names sound, in ordinary English words: `Siobhan = shiv on`.
+
+**Why.** The rules for unknown words get many names wrong, and a user's own name does not belong in this repository.
+
+**Trade-off.** It is not in the menu, and only sounds that English words have can be written.
+
+**Revisit when** more than a few words are needed.
+
 ## 2026-12-30: No online voice
 
 **Decision.** Codex's live voice is removed, with the hidden browser it needed. Only the voices on this PC are left. Codex can still do the work. This replaces the three decisions of 2026-12-26 about Codex's voice, its turn and the browser page, and the part of the Hindi one that is about the voice.

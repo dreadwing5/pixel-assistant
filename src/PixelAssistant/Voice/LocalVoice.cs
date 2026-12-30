@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace PixelAssistant.Voice;
 
 /// <summary>Listens and speaks on this computer. Nothing it hears leaves the computer, and everything it hears is a job.</summary>
-public sealed class LocalVoice(ModelStore models, string speaker) : IVoice
+public sealed class LocalVoice(ModelStore models, string speaker, string pronunciation) : IVoice
 {
     private const int EchoMilliseconds = 300;
 
@@ -35,7 +35,7 @@ public sealed class LocalVoice(ModelStore models, string speaker) : IVoice
             last = percent;
             Tell(started, () => Preparing?.Invoke($"Getting the voice, {percent}%"));
         }, started.Token);
-        var (ear, voice) = await Task.Run(() => (new Ear(models), new Mouth(models, speaker)));
+        var (ear, voice) = await Task.Run(() => (new Ear(models), new Mouth(models, speaker, pronunciation)));
         if (started.IsCancellationRequested)
         {
             ear.Dispose();
