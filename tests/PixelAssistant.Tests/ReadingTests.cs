@@ -7,11 +7,6 @@ namespace PixelAssistant.Tests;
 
 public sealed class ReadingTests
 {
-    [Theory]
-    [InlineData("""{"type":"handoff_request","input_transcript":"list the files"}""", "list the files")]
-    [InlineData("""{"type":"message"}""", null)]
-    public void OnlyHandoffsAreJobs(string item, string? job) => Assert.Equal(job, CodexVoice.Job(Json(item)));
-
     [Fact]
     public void ClaudesCommandIsShownWhole()
     {

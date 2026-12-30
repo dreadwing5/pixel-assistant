@@ -1,7 +1,7 @@
 namespace PixelAssistant;
 
 /// <summary>What the add-on's menu holds. Empty means the usual one.</summary>
-/// <param name="Voice">A name from <see cref="Voice.Speakers"/>, or "codex".</param>
+/// <param name="Voice">A name from <see cref="Voice.Speakers"/>.</param>
 /// <param name="Worker">"claude", "codex" or "local".</param>
 /// <param name="Model">The worker's model.</param>
 /// <param name="Url">Where the local model answers.</param>

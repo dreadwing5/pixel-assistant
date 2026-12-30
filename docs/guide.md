@@ -9,7 +9,7 @@ Everything is in the menu of the cat in the top bar. A right click on the cat op
 | Sessions | Each remembers its own conversation. The ticked one gets what you say. The cross ends it and stops its work |
 | Work is done by | Claude Code, Codex or a local model, and which model. Leave the model empty for the usual one |
 | Works on | This computer, or one from your `~/.ssh/config`. And the folder it works in |
-| Voice | Four voices on your PC, or Codex's voice |
+| Voice | Four voices, all on your PC |
 | Theme | Dusk is light, Lo-fi is dark |
 | Cat on the screen | Without it, answers still show in the corner |
 
@@ -33,14 +33,11 @@ With Ollama on this PC nothing has to be filled in. Otherwise write the address,
 
 ## The voices
 
-| | Listens and speaks | Languages | Needs |
-|---|---|---|---|
-| Siwis, Heart, Emma, Michael | On your PC. Nothing is sent anywhere | English. Siwis has a French voice | About 800 MB of memory while listening |
-| Codex's voice | At OpenAI, on your ChatGPT login. Counts towards your plan | Many, also mixed | Codex, and Chrome or Chromium |
+Siwis is French, Heart and Michael are American, and Emma is British. All of them understand and speak English only. Listening and speaking happen on your PC, the sound is never sent anywhere, and it takes about 800 MB of memory while it listens.
 
 The words themselves go to whoever does the work: Anthropic for Claude Code, OpenAI for Codex, nobody for a local model.
 
-The local voices do not listen while the cat talks, because they would hear it. Click the cat to interrupt.
+It does not listen while the cat talks, because it would hear itself. Click the cat to interrupt.
 
 ## The key
 

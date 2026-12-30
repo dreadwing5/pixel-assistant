@@ -8,7 +8,7 @@ import {sshHosts} from './sshHosts.js'
 
 type Choices = readonly (readonly [value: string, name: string])[]
 
-const VOICES: Choices = [['siwis', 'Siwis, French'], ['heart', 'Heart, American'], ['emma', 'Emma, British'], ['michael', 'Michael, American'], ['codex', 'Codex’s voice (online)']]
+const VOICES: Choices = [['siwis', 'Siwis, French'], ['heart', 'Heart, American'], ['emma', 'Emma, British'], ['michael', 'Michael, American']]
 const WORKERS: Choices = [['claude', 'Claude Code'], ['codex', 'Codex'], ['local', 'Local model']]
 const THEMES: Choices = [['dusk', 'Dusk'], ['lofi', 'Lo-fi']]
 const HERE = 'This computer'

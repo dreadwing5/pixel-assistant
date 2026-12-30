@@ -4,7 +4,7 @@ namespace PixelAssistant.Voice;
 /// <param name="IsFinal">False while more words may follow. The text is always everything so far.</param>
 public readonly record struct Speech(string Text, bool ByUser, bool IsFinal);
 
-/// <summary>Listens to the user, talks back, and passes on the jobs it cannot do itself.</summary>
+/// <summary>Listens to the user, talks back, and passes on the jobs.</summary>
 public interface IVoice : IDisposable
 {
     event Action? Ready;
