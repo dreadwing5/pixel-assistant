@@ -2,6 +2,54 @@
 
 What was chosen, why, what it costs, and when to look at it again. Newest first.
 
+## 2026-12-30: A GNOME add-on for the cat, and the C# program as its engine
+
+**Decision.** Windows support is gone. The cat, the writing, the questions and all settings are a GNOME add-on. The C# program has no window any more. The two exchange JSON lines.
+
+**Why.** The owner moved to Linux and wants the cat on the screen with everything in the top bar. Only an add-on can keep something above all windows on Wayland, on every workspace, without taking the focus.
+
+**Trade-off.** Two languages and two parts to install. GNOME loads a new add-on only after logging out and in, and each new version of GNOME can break it.
+
+**Revisit when** GNOME lets ordinary apps place something above other windows.
+
+## 2026-12-30: Kokoro and Parakeet on this PC are the usual voice
+
+**Decision.** Listening and speaking run on the PC with sherpa-onnx. The usual voice is Siwis, Kokoro's French one. Codex's voice can still be chosen.
+
+**Why.** The owner asked for "a free French one". Measured on a Ryzen 7 7840U: a short sentence is ready in about 0.3 seconds and speech is made four times faster than it is spoken. A sentence is written down in less than 0.1 seconds. The smaller int8 model was three times slower than the full one, so the full one is used.
+
+**Trade-off.** English only, a download of 460 MB and about 800 MB of memory while it listens. It does not listen while it talks, because it would hear itself. OpenAI's "Rounded" voice cannot be used, as there is no official way to it from another app.
+
+**Revisit when** a small model for Hindi mixed with English is good enough.
+
+## 2026-12-30: Words are pronounced here and not by the library
+
+**Decision.** `Pronouncer.cs` turns text into Kokoro's sounds, and `Numbers.cs` writes figures out.
+
+**Why.** The library skips every word that is not in its dictionary without saying so. The dictionary leaves out "created" and "opened", because Kokoro's own software makes them by rule, and it has no figures or file endings.
+
+**Trade-off.** More code. Unknown names are sounded out by simple rules and can be wrong.
+
+**Revisit when** sherpa-onnx has these rules itself.
+
+## 2026-12-30: Only a click allows something
+
+**Decision.** Claude Code is started so that it asks, whatever its usual mode is, and Codex may only read until something is allowed. The question shows all of the command or change. While one is open, spoken words do not reach that session.
+
+**Why.** Anybody in the room, or a video, could say yes.
+
+**Trade-off.** Hands are needed for some jobs. What the user's own Claude Code settings always allow is not asked.
+
+**Revisit when** the voice of the owner can be told apart reliably.
+
+## 2026-12-30: Work goes on when the microphone is turned off
+
+**Decision.** Turning off the microphone no longer stops the jobs. Ending a session does.
+
+**Why.** With several sessions, a long job must not depend on an open microphone.
+
+**Trade-off.** One has to look in the menu to see what is still running.
+
 ## 2026-12-26: Hindi and English in one conversation
 
 **Decision.** The voice and Claude are both told to answer in the language or mix of the latest sentence. There is no language setting.
@@ -34,10 +82,10 @@ What was chosen, why, what it costs, and when to look at it again. Newest first.
 
 ## 2026-12-26: A hidden browser page holds the microphone
 
-**Decision.** The microphone and speakers run in an invisible WebView2 page.
+**Decision.** With Codex's voice, the microphone and speakers run in an invisible browser page. Since 2026-12-30 that is a hidden Chrome or Chromium, controlled through a pipe and not a port, so that no other program can reach it.
 
 **Why.** It has WebRTC, and it removes the cat's own voice from the microphone, so it can be used without headphones.
 
-**Trade-off.** It needs the Edge WebView2 runtime, which Windows 11 includes, and more memory than a library would.
+**Trade-off.** It needs Chrome or Chromium, and more memory than a library would.
 
 **Revisit when** memory use or start time becomes a problem.
