@@ -35,7 +35,7 @@ The microphone is on only while there is a microphone in the top bar beside the 
 
 ## Good to know
 
-- The voices on your PC understand and speak English only. For other languages choose Codex's voice, which sends the sound to OpenAI.
+- The cat understands and speaks English only.
 - A local model can talk, but it cannot use your files.
 
 ## Made with AI

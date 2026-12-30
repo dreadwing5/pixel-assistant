@@ -3,7 +3,7 @@
   <schema id="org.gnome.shell.extensions.pixel-assistant" path="/org/gnome/shell/extensions/pixel-assistant/">
     <key name="show-cat" type="b"><default>true</default><summary>The cat is on the screen</summary></key>
     <key name="theme" type="s"><default>'dusk'</default><summary>dusk or lofi</summary></key>
-    <key name="voice" type="s"><default>'siwis'</default><summary>siwis, heart, emma, michael or codex</summary></key>
+    <key name="voice" type="s"><default>'siwis'</default><summary>siwis, heart, emma or michael</summary></key>
     <key name="worker" type="s"><default>'claude'</default><summary>claude, codex or local</summary></key>
     <key name="claude-model" type="s"><default>''</default><summary>Empty for Claude Code's own choice</summary></key>
     <key name="codex-model" type="s"><default>''</default><summary>Empty for Codex's own choice</summary></key>

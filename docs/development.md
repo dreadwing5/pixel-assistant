@@ -5,7 +5,7 @@ top bar, cat, writing, questions          engine                       workers
       addon/ (TypeScript)      <----->  src/ (C#)  ----> claude, codex or a local model
                               one JSON     |             on this PC or over SSH
                               message      v
-                              per line   voice: on this PC, or Codex's
+                              per line   voice, on this PC
 ```
 
 GNOME loads the add-on. It starts the engine when it is first needed, and the engine ends when the add-on closes its input, together with the microphone and the workers.
@@ -16,7 +16,7 @@ GNOME loads the add-on. It starts the engine when it is first needed, and the en
 | `addon/src/CatMind.ts`, `catDrawing.ts` | What the cat does, and how it is drawn. They know nothing of the desktop |
 | `src/PixelAssistant/Engine.cs` | The messages below |
 | `src/PixelAssistant/Conversation.cs` | The voice, the sessions, the questions and the mood |
-| `src/PixelAssistant/Voice/` | Listening, speaking, pronouncing, and Codex's voice in a hidden browser |
+| `src/PixelAssistant/Voice/` | Listening, speaking and pronouncing |
 | `src/PixelAssistant/Workers/` | Claude Code, Codex and local models |
 | `src/PixelAssistant/Command.cs` | Runs a program here or over SSH |
 

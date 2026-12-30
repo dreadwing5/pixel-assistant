@@ -2,6 +2,16 @@
 
 What was chosen, why, what it costs, and when to look at it again. Newest first.
 
+## 2026-12-30: No online voice
+
+**Decision.** Codex's live voice is removed, with the hidden browser it needed. Only the voices on this PC are left. Codex can still do the work. This replaces the three decisions of 2026-12-26 about Codex's voice, its turn and the browser page, and the part of the Hindi one that is about the voice.
+
+**Why.** The owner asked for it, and uses a voice on this PC.
+
+**Trade-off.** The cat understands and speaks English only, and cannot be interrupted by speaking while it talks.
+
+**Revisit when** a small model for Hindi mixed with English is good enough.
+
 ## 2026-12-30: A GNOME add-on for the cat, and the C# program as its engine
 
 **Decision.** Windows support is gone. The cat, the writing, the questions and all settings are a GNOME add-on. The C# program has no window any more. The two exchange JSON lines.
@@ -14,7 +24,7 @@ What was chosen, why, what it costs, and when to look at it again. Newest first.
 
 ## 2026-12-30: Kokoro and Parakeet on this PC are the usual voice
 
-**Decision.** Listening and speaking run on the PC with sherpa-onnx. The usual voice is Siwis, Kokoro's French one. Codex's voice can still be chosen.
+**Decision.** Listening and speaking run on the PC with sherpa-onnx. The usual voice is Siwis, Kokoro's French one.
 
 **Why.** The owner asked for "a free French one". Measured on a Ryzen 7 7840U: a short sentence is ready in about 0.3 seconds and speech is made four times faster than it is spoken. A sentence is written down in less than 0.1 seconds. The smaller int8 model was three times slower than the full one, so the full one is used.
 
