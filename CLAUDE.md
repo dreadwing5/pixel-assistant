@@ -1,10 +1,10 @@
-# Pixel Cat
+# Pixel Assistant
 
 A voice assistant for the Windows desktop in C# (.NET 10, Avalonia). `README.md` explains the parts.
 
 ## Design
 
-- Space Kickers is the reference: colours from its `Theme.uss` (in `src/PixelCat/UI/Look.cs`), Rajdhani font, cut corners with amber brackets, flat shading.
+- Space Kickers is the reference: colours from its `Theme.uss` (in `src/PixelAssistant/UI/Look.cs`), Rajdhani font, cut corners with amber brackets, flat shading.
 - Amber means the cat needs attention or is active. Blue is what the user said.
 - Less text. No flashes or pops.
 

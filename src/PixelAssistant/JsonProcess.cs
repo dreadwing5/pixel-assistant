@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 
-namespace PixelCat;
+namespace PixelAssistant;
 
 /// <summary>A command-line program that exchanges one JSON message per line.</summary>
 public sealed class JsonProcess : IDisposable

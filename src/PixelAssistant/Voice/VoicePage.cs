@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Web.WebView2.Core;
 
-namespace PixelCat.Voice;
+namespace PixelAssistant.Voice;
 
 /// <summary>A hidden browser page that holds the microphone and speakers. The browser removes the cat's own voice from the microphone.</summary>
 internal sealed class VoicePage(string dataFolder, string? testSpeech)

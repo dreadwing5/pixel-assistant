@@ -6,7 +6,7 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 
-namespace PixelCat.UI;
+namespace PixelAssistant.UI;
 
 internal sealed class App(Func<Conversation> open, string? log, bool startNow) : Application
 {

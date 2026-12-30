@@ -1,4 +1,4 @@
-# Pixel Cat
+# Pixel Assistant
 
 A desktop assistant for Windows that you talk to. It answers small things itself and passes real work to Claude Code.
 
@@ -9,7 +9,7 @@ This is the first step: the conversation. The cat, its animations and the questi
 ## Use it
 
 1. Install and sign in to [Codex](https://developers.openai.com/codex) (with ChatGPT) and [Claude Code](https://code.claude.com/docs).
-2. Run `dotnet run --project src/PixelCat`.
+2. Run `dotnet run --project src/PixelAssistant`.
 3. Click the window to start talking and click it again to stop. Drag it to move it. Right-click to quit.
 
 Speak Hindi, English or a mix. The cat answers the same way.
@@ -25,7 +25,7 @@ Claude can read and answer, but anything that would ask for permission is refuse
 | `--folder path` | Where Claude works. The default is your user folder |
 | `--log file` | Write down what was said and done, with times |
 | `--test-speech speech.wav` | Start at once with a recording instead of the microphone |
-| `--data folder` | Keep the browser data somewhere other than `%LOCALAPPDATA%\PixelCat` |
+| `--data folder` | Keep the browser data somewhere other than `%LOCALAPPDATA%\PixelAssistant` |
 
 ## How it works
 
@@ -36,7 +36,7 @@ mic -> hidden browser page -> Codex live voice -> speakers
                               Conversation -> Claude Code -> the answer is read aloud
 ```
 
-| Path in `src/PixelCat` | What is there |
+| Path in `src/PixelAssistant` | What is there |
 |---|---|
 | `Conversation.cs` | Connects the voice to the worker and knows the cat's mood |
 | `Voice/` | Codex live voice, and the hidden page that holds the microphone and speakers |
@@ -44,3 +44,7 @@ mic -> hidden browser page -> Codex live voice -> speakers
 | `UI/` | The window, colours and font |
 
 `dotnet test` runs the tests.
+
+## Made with AI
+
+This was my idea, and Claude Opus 5.6 wrote the code. If anything is wrong I take full responsibility: [open an issue](https://github.com/dreadwing5/pixel-assistant/issues) and tell me.

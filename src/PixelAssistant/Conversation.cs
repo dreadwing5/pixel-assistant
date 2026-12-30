@@ -1,7 +1,7 @@
-using PixelCat.Voice;
-using PixelCat.Workers;
+using PixelAssistant.Voice;
+using PixelAssistant.Workers;
 
-namespace PixelCat;
+namespace PixelAssistant;
 
 public enum Mood { Idle, Waking, Listening, Working, Talking }
 

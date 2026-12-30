@@ -1,8 +1,8 @@
 using System.Text.Json;
-using PixelCat.Voice;
-using PixelCat.Workers;
+using PixelAssistant.Voice;
+using PixelAssistant.Workers;
 
-namespace PixelCat.Tests;
+namespace PixelAssistant.Tests;
 
 public sealed class ConversationTests
 {
